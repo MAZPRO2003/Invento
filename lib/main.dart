@@ -29,39 +29,28 @@ import 'package:invento/features/auth/presentation/screens/profile_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  try {
-    debugPrint('Starting Hive initialization...');
-    await Hive.initFlutter();
-    
-    // Register Adapters
-    debugPrint('Registering Hive adapters...');
-    Hive.registerAdapter(ProductAdapter());
-    Hive.registerAdapter(InventoryTransactionAdapter());
-    Hive.registerAdapter(TransactionTypeAdapter());
-    Hive.registerAdapter(WarehouseAdapter());
-    Hive.registerAdapter(CategoryAdapter());
-    Hive.registerAdapter(ExpenseAdapter());
-    Hive.registerAdapter(OrderAdapter());
-    Hive.registerAdapter(OrderItemAdapter());
-    Hive.registerAdapter(OrderTypeAdapter());
-    Hive.registerAdapter(OrderStatusAdapter());
-    
-    // Open Boxes
-    debugPrint('Opening Hive boxes...');
-    await Hive.openBox<Product>('products');
-    await Hive.openBox<InventoryTransaction>('transactions');
-    await Hive.openBox<Warehouse>('warehouses');
-    await Hive.openBox<Category>('categories');
-    await Hive.openBox<Expense>('expenses');
-    await Hive.openBox<Order>('orders');
-    
-    debugPrint('Initialization complete. Running App.');
-  } catch (e, stackTrace) {
-    debugPrint('FATAL ERROR DURING INITIALIZATION: $e');
-    debugPrint(stackTrace.toString());
-    // In case of corruption, we could potentially delete boxes, but let's see the error first.
-  }
-
+  await Hive.initFlutter();
+  
+  // Register Adapters
+  Hive.registerAdapter(ProductAdapter());
+  Hive.registerAdapter(InventoryTransactionAdapter());
+  Hive.registerAdapter(TransactionTypeAdapter());
+  Hive.registerAdapter(WarehouseAdapter());
+  Hive.registerAdapter(CategoryAdapter());
+  Hive.registerAdapter(ExpenseAdapter());
+  Hive.registerAdapter(OrderAdapter());
+  Hive.registerAdapter(OrderItemAdapter());
+  Hive.registerAdapter(OrderTypeAdapter());
+  Hive.registerAdapter(OrderStatusAdapter());
+  
+  // Open Boxes
+  await Hive.openBox<Product>('products');
+  await Hive.openBox<InventoryTransaction>('transactions');
+  await Hive.openBox<Warehouse>('warehouses');
+  await Hive.openBox<Category>('categories');
+  await Hive.openBox<Expense>('expenses');
+  await Hive.openBox<Order>('orders');
+  
   runApp(
     const ProviderScope(
       child: MyApp(),

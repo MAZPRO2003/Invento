@@ -34,10 +34,10 @@ class Product extends HiveObject {
   @HiveField(9)
   final DateTime updatedAt;
 
-  @HiveField(10)
+  @HiveField(10, defaultValue: 'default')
   final String warehouseId;
 
-  @HiveField(11)
+  @HiveField(11, defaultValue: [])
   final List<String> serialNumbers;
 
   @HiveField(12)
@@ -49,13 +49,13 @@ class Product extends HiveObject {
   @HiveField(14)
   final String? dimensions; // Format: L x W x H
 
-  @HiveField(15)
+  @HiveField(15, defaultValue: [])
   final List<String> bundleItems; // List of component product IDs
 
-  @HiveField(16)
+  @HiveField(16, defaultValue: 'Uncategorized')
   final String abcCategory; // 'A', 'B', 'C', or 'Uncategorized'
 
-  @HiveField(17)
+  @HiveField(17, defaultValue: 0)
   final int safetyStock;
 
   // Derived landing cost (Base Price + Shipping/Customs buffer assumed at 10% for this example)
